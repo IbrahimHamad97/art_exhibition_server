@@ -4,9 +4,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Loads API settings from environment variables and optional .env file."""
+    """Loads API settings from environment variables and local env files."""
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(
+        env_file=(".env", "atlas-credentials.env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
     mongodb_uri: str = ""
     mongodb_db: str = "art_exhibition"

@@ -19,13 +19,16 @@ def get_database() -> AsyncIOMotorDatabase | None:
 
 
 async def connect_to_mongo() -> None:
-    """Opens the Mongo connection when MONGODB_URI is configured."""
+    """Opens the Mongo connection when MONGODB_URI is configured and pings Atlas."""
     global _client
     settings = get_settings()
     if settings.use_memory:
         _client = None
         return
+
     _client = AsyncIOMotorClient(settings.mongodb_uri)
+    # Fail fast on bad credentials / network / Atlas IP allowlist issues.
+    await _client.admin.command("ping")
 
 
 async def close_mongo_connection() -> None:
