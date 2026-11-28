@@ -42,8 +42,12 @@ With an empty `MONGODB_URI`, the API loads the built-in fake catalog from [`app/
 | `GET` | `/health` | Liveness + storage mode (`memory` / `mongo`) |
 | `GET` | `/artworks` | Filtered / paginated list |
 | `GET` | `/artworks/{urlName}` | Single artwork detail |
+| `GET` | `/commissions/status` | Open/closed slots for the commissions board |
+| `POST` | `/commissions/requests` | Submit a commission request from the site form |
 
 List query params: `q`, `products`, `categories`, `franchises`, `page`, `perPage`.
+
+Commission board defaults (editable in `commission_service.py` until an admin UI exists): open, 5 slots, 2 taken.
 
 ## Deploy notes (later)
 

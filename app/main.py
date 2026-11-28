@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.db import close_mongo_connection, connect_to_mongo
-from app.routers import artworks
+from app.routers import artworks, commissions
 from app.services.artwork_service import ensure_seed_data
 
 
@@ -35,6 +35,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     application.include_router(artworks.router)
+    application.include_router(commissions.router)
 
     @application.get("/health")
     async def health() -> dict[str, str]:
